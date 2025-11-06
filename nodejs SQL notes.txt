@@ -1,0 +1,45 @@
+Full code: 
+
+const { createPool } = require('mysql');
+ 
+   *Imports the createPool method from the mysql package.
+   *createPool allows you to create a connection pool (a set of reusable connections) to efficiently handle multiple database queries.
+
+const pool = createPool({
+    host: "localhost", // the database is running locally.
+    user: "root", //your MySQL username.
+    password: "", //no password (not recommended for production).
+    database: "student_database", //the name of the database you're connecting to.
+    connectionLimit: 10  //allows up to 10 simultaneous database connections.
+});
+
+pool.query("SELECT * FROM student_info", (err, result, fields) => {
+    if (err) {
+        return console.log("Query Error:", err);
+    }
+    return console.log("Results:", result);
+});
+
+--------------------------------------------------------------------
+ 1. Select all employees = "SELECT * FROM data"
+
+ 2. Select employees with salary greater than 50000 = ("SELECT * FROM data WHERE employeesalary > 50000")
+
+ 3. Select employee by name (e.g., 'gowtham') = ("SELECT * FROM data WHERE employeename = 'gowtham'")
+
+ 4. Employees who joined after a certain date = ("SELECT * FROM data WHERE `joining date` > '2025-05-05 20:00:00'")
+
+ 5. Order by salary descending = ("SELECT * FROM data ORDER BY employeesalary DESC",) similar for "asc"
+
+ 6. Search employee name starting with 'k' = ("SELECT * FROM data WHERE employeename LIKE 'k%'") ('%k%' → means k is anywhere in the name.) ('k%' → means must start with k,.)
+
+ 7. update emp salary = "UPDATE data SET employeesalary = ("90000 WHERE employeeid = 7;")
+
+ 8. delete an particular employe = ("DELETE FROM data WHERE employeeid = 7")
+
+ 9. to insert new employe = (INSERT INTO data (employeeid, employeename, employeesalary, joiningdate)
+VALUES (8, 'suresh', 75000, '2025-05-06 20:00:00');
+)
+
+
+
